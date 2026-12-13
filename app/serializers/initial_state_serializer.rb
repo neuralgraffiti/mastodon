@@ -39,7 +39,7 @@ class InitialStateSerializer < ActiveModel::Serializer
       store[:show_stats_in_feed] = object_account_user.settings['web.show_stats_in_feed']
       store[:wrapstodon] = wrapstodon
     else
-      store[:auto_play_gif] = Setting.auto_play_gif
+      store[:auto_play_gif] = false
       store[:display_media] = Setting.display_media
       store[:reduce_motion] = Setting.reduce_motion
       store[:use_blurhash]  = Setting.use_blurhash

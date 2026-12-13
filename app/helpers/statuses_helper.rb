@@ -84,7 +84,8 @@ module StatusesHelper
   end
 
   def prefers_autoplay?
-    ActiveModel::Type::Boolean.new.cast(params[:autoplay]) || current_user&.setting_auto_play_gif
+    # No URL override: autoplay is controlled only by the (age-gated) user setting.
+    current_user&.setting_auto_play_gif
   end
 
   def render_seo_schema(object)

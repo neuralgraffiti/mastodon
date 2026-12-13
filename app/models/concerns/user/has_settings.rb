@@ -23,12 +23,20 @@ module User::HasSettings
     valid_locale_cascade(settings['default_language'], locale, I18n.locale)
   end
 
+  # Engagement-maximizing features (autoplay, endless scroll) are restricted
+  # under California AB 1709 for minors. Until age verification exists, nobody
+  # is treated as verified, so these features stay off regardless of the
+  # stored preference. Replace this stub with a real age-assurance check.
+  def engagement_features_available?
+    false
+  end
+
   def setting_auto_play_gif
-    settings['web.auto_play']
+    engagement_features_available? && settings['web.auto_play']
   end
 
   def setting_endless_scroll
-    settings['web.endless_scroll']
+    engagement_features_available? && settings['web.endless_scroll']
   end
 
   def setting_default_sensitive
