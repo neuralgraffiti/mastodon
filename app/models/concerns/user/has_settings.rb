@@ -27,6 +27,10 @@ module User::HasSettings
     settings['web.auto_play']
   end
 
+  def setting_endless_scroll
+    settings['web.endless_scroll']
+  end
+
   def setting_default_sensitive
     settings['default_sensitive']
   end

@@ -24,11 +24,11 @@
       %source{ src: @media_attachment.file.url(:original) }
 - elsif @media_attachment.gifv?
   = react_component :media_gallery,
-                    autoplay: true,
+                    autoplay: prefers_autoplay?,
                     height: MediaPlayerHelper::PLAYER_HEIGHT,
                     media: [ActiveModelSerializers::SerializableResource.new(@media_attachment, serializer: REST::MediaAttachmentSerializer).as_json],
                     standalone: true do
-    %video{ autoplay: 'autoplay', muted: 'muted', loop: 'loop' }
+    %video{ autoplay: prefers_autoplay?, muted: 'muted', loop: 'loop' }
       %source{ src: @media_attachment.file.url(:original) }
 - elsif @media_attachment.audio?
   = react_component :audio,

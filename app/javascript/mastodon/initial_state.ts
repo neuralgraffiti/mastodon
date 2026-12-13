@@ -11,6 +11,7 @@ interface InitialStateMeta {
   access_token: string;
   advanced_layout?: boolean;
   auto_play_gif: boolean;
+  endless_scroll?: boolean;
   activity_api_enabled: boolean;
   admin: string;
   boost_modal?: boolean;
@@ -113,6 +114,7 @@ function getMeta<K extends keyof InitialStateMeta>(
 
 export const activityApiEnabled = getMeta('activity_api_enabled');
 export const autoPlayGif = getMeta('auto_play_gif');
+export const endlessScroll = getMeta('endless_scroll') ?? false;
 export const boostModal = getMeta('boost_modal');
 export const quickBoosting = getMeta('quick_boosting');
 export const deleteModal = getMeta('delete_modal');
